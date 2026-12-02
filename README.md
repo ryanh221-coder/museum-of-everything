@@ -1,19 +1,31 @@
-# The Museum of Everything — The Curator's Collection (v0.1)
+# The Museum of Everything | v0.2: The Age of Discovery
 
-A dependency-free incremental game prototype. Open `index.html` in a modern browser. No install, server, account, or external assets required.
+A browser-based incremental museum management game. [Play on GitHub Pages](https://ryanh221-coder.github.io/museum-of-everything/), or download both `index.html` and `expansion.js` into the same directory and open the HTML file. No dependencies.
 
-## Play
-1. Your first ammonite generates ticket income. Dispatch an expedition in the Badlands.
-2. Select an artifact in storage, then click a display case. Displayed artifacts earn funds and research. Select a displayed artifact and click another case to move/swap it.
-3. Matching orthogonal neighbors boost income: +24% for collection, +12% for era. Connector traits give neighbors +12%.
-4. Restore artifacts to improve their output. Sell unwanted stored artifacts or keep them for different layouts.
-5. Buy exhibition cases, visitor outreach and research lab upgrades. The lab unlocks two additional sites. Field assistants can repeat expeditions while the game is open.
-6. Discover all six artifact types in a collection to claim a permanent income bonus. The full prototype goal is four accredited collections.
+## Getting started
 
-Progress autosaves to browser local storage, with JSON export/import. Offline progress earns passive income for up to two hours and resolves one pending expedition; assistants do not repeat offline.
+- Your first ammonite earns ticket income. Dispatch expeditions and select recovered artifacts, then click unlocked display cases.
+- Adjacent artifacts of the same collection or era increase income. Rare and legendary artifacts have one of six additional powers; inspect them before choosing a placement.
+- Discover three different artifact types (or purchase the original research laboratory) to open the Research tab.
+- Research Field surveying to unlock interactive excavation. Choose a site, use neighboring signals, and spend energy digging. A brush costs two energy but improves condition; a pick costs one energy but damages finds.
+- Research Conservation workshop to unlock supply collection, mixing and treatment recipes. Select an artifact before applying a treatment. Finishes replace each other and have different income/research effects.
+- Complete and accredit an original collection to choose one permanent specialization: curation, scholarship or fieldwork.
+- Continue researching to uncover a secret site and an additional six-item collection.
 
-## GitHub Pages
-Create a new repository (e.g. `museum-of-everything`), upload `index.html` and `README.md` into its root, then Settings > Pages > Deploy from a branch > main > /(root) > Save. The static game does not need a build step. Local browser saves do not automatically transfer to the Pages origin; export and import to move progress.
+## v0.2 content
 
-## Scope
-24 fictionalized artifact types, four rarity tiers, four traits, three expedition sites, 16 display cases, five upgrade lines, collection rewards and local saves. Placeholder symbols rather than custom art. Balancing is provisional; no full prestige system, server/cloud saves, or native executable yet.
+30 artifact types (24 standard, six hidden), six special powers for rare artifacts, nine research technologies, four interactive excavation locations, four conservation recipes, three supplies, four collection specializations with three paths each, one hidden site, and all original passive economy and automation features.
+
+## Saves
+
+Existing v0.1 browser saves migrate automatically. The original save key and format version are retained; expansion state is added as an optional object. Export a backup before major updates. Offline income remains capped at two hours. Automated expeditions run only while open.
+
+## Files
+
+- `index.html`: Original game, interface, economy, save system.
+- `expansion.js`: Research, excavation, artifact powers, conservation, specialization and hidden discovery rules.
+
+## Testing and limitations
+
+Seven standalone rule assertions and thirteen integrated mock-DOM assertions passed, covering save migration, technology purchases, digs, conservation, specialization, powers and hidden site access. Real-browser interaction and pacing still require playtesting. Artwork remains placeholder quality. This is not a native PC executable; prestige, auctions, global museum networks and advanced staff systems are planned rather than implemented.
+
